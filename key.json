@@ -1,0 +1,19 @@
+import org.json.JSONObject
+import kotlin.random.Random
+
+class LoginKeyManager {
+
+    fun generateLoginKey(): String {
+        val chars = ('A'..'Z') + ('0'..'9')
+        return List(4) {
+            (1..4).map { chars.random() }.joinToString("")
+        }.joinToString("-")
+    }
+
+    fun getLoginKeyJson(): String {
+        val key = generateLoginKey()
+        val json = JSONObject()
+        json.put("login_key", key)
+        return json.toString(4) // formatted JSON output
+    }
+}
